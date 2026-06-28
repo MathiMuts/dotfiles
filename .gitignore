@@ -26,6 +26,10 @@ pulse/
 spotify/
 qalculate/
 
+# Python bytecode
+**/__pycache__/
+*.pyc
+
 # KDE temporary state
 okularpartrc
 trashrc
