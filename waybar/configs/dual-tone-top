@@ -1,0 +1,111 @@
+{
+    "include": [
+        "$HOME/.config/waybar/modules/modules-dual-tone.jsonc",
+        "$HOME/.config/waybar/modules/modules-custom.jsonc",
+        "$HOME/.config/waybar/modules/modules-groups.jsonc"
+    ],
+    "layer": "top",
+    "position": "top",
+    "mod": "dock",
+    "exclusive": true,
+    "passthrough": false,
+    "gtk-layer-shell": true,
+    "reload_style_on_change": true,
+    "height": 20,
+    "margin-top": 5,
+    "margin-left": 10,
+    "margin-right": 10,
+
+    "modules-left": [
+        "custom/updater_icon",
+        "custom/notify_icon",
+        "idle_inhibitor", 
+        "custom/nightlight",
+        "custom/clipboard_icon" ,
+        "custom/clipboard", 
+        "mpris",
+    ],
+
+    "modules-center": [
+        "hyprland/workspaces"
+    ],
+
+    "modules-right": [ 
+        "pulseaudio#audio_icon",
+        "pulseaudio#audio_text", 
+        "pulseaudio#mic_icon",
+        "pulseaudio#mic_text",
+        "battery", 
+        "power-profiles-daemon",
+        "bluetooth",
+        "group/network", 
+        "clock",
+        "group/power"
+    ],
+
+    "hyprland/workspaces": {
+        "disable-scroll": true,
+        "all-outputs": true,
+        "on-click": "activate",
+        "on-scroll-up": "hyprctl dispatch workspace e-1",
+        "on-scroll-down": "hyprctl dispatch workspace e+1",
+        "format": "{icon}{windows}",
+        "format-window-separator": " ",
+        "window-rewrite-default": "",
+        
+        "format-icons": {
+            "empty": "",
+            "default": ""
+        },
+        
+        "window-rewrite": {		
+            "class<firefox|org.mozilla.firefox|librewolf|floorp|mercury-browser|[Cc]achy-browser>": "",
+            "class<firefox-developer-edition>": "󰈹",
+            "class<kitty|konsole>": "󰄛",
+            "class<kitty-dropterm>": "",
+            "class<vlc>": "󰕼",
+            "class<steam>": "",
+            "class<polkit-gnome-authentication-agent-1>": "󰒃",
+            "class<[Pp]avucontrol|org.pulseaudio.pavucontrol>": "󱡫",
+            "class<discord|[Ww]ebcord|Vesktop>": "",
+            "class<[Ss]potify>": "",
+            "class<dolphin|org.kde.dolphin>": "󰉋",
+            "class<PrusaSlicer|UltiMaker-Cura|OrcaSlicer>": "󰹛",
+            "class<VSCode|code-url-handler|code-oss|codium|codium-url-handler|VSCodium|code>": "󰨞",
+            "class<gimp>": "",
+            "class<localsend>":"",
+
+            "title<.*nvim ~.*>": "",
+            "title<.*vim.*>": "",
+            "title<.*nvim.*>": "",
+            "title<.*[Bb]luetooth.*>": "",
+            "title<.*nmtui.*>": "󱚾",
+            "title<Network Connections>": "󱚾",
+            "title<Downloads.*>": "󰉍",
+            "title<.*[Bb]top.*>": "",
+            "title<.*whatsapp.*>": "",
+            "title<.*zapzap.*>": "",
+            "title<.*messenger.*>": "",
+            "title<.*facebook.*>": "",
+            "title<.*instagram.*>": "󰋾",
+            "title<.*reddit.*>": "",
+            "title<.*[Gg]emini.*>": "󰫢",
+            "title<.*AI Studio.*>": "󰫢",
+            "title<.*[Cc]hat.*>": "󰭹",
+            "title<.*[Gg]oogle [Dd]rive.*>": "",
+            "title<.*mail.*>": "󰊫",
+            "title<.*[Cc]alendar.*>": "",
+            "title<.*gmail.*>": "󰊫",
+            "title<.*youtube.*>": "",
+            "title<.*github.*>": "",
+            "title<.*amazon.*>": "",
+            "title<.*reddit.*>": "",
+            "title<.*Picture-in-Picture.*>": "",
+        },
+        "persistent-workspaces": {
+            "1": [],
+            "2": [],
+            "3": []
+        }
+    }
+}

@@ -1,0 +1,14 @@
+[General]
+LastUsedVersion=210800
+
+[MainWindow]
+MenuBar=Disabled
+
+[Recent Files]
+File1[$e]=$HOME/.config/hypr/Wallpapers/Catppuccin/blue-tiles.webp
+File2[$e]=$HOME/Downloads/immich-20260514_165212/IMG_3176.JPG
+Name1[$e]=blue-tiles.webp
+Name2[$e]=IMG_3176.JPG
+
+[SideBar]
+InformationSplitterSizes=230,237

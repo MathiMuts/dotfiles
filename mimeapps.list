@@ -1,0 +1,7 @@
+
+[Default Applications]
+inode/directory=yazi.desktop
+x-scheme-handler/claude-cli=claude-code-url-handler.desktop
+
+[Added Associations]
+inode/directory=yazi.desktop;

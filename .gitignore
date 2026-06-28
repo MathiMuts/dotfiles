@@ -1,0 +1,32 @@
+# Claude Code local settings
+.claude/
+
+# Old manual backups (history now in git)
+archive_hyprconfV2-mathi/
+backup_hyprconfV2-mathi/
+
+# Hyprland generated cache
+hypr/.cache/
+
+# Browser profiles (personal data)
+chromium/
+mozilla/
+
+# VS Code application data (not user config)
+Code - OSS/
+
+# Binary dconf database
+dconf/
+
+# Session and runtime state
+session/
+pulse/
+
+# App-specific personal data
+spotify/
+qalculate/
+
+# KDE temporary state
+okularpartrc
+trashrc
+baloofileinformationrc

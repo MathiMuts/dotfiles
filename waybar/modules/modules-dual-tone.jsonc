@@ -1,0 +1,415 @@
+{
+    // all the modules
+
+    // Defaults
+    "wlr/taskbar": {
+		"format": "{icon}",
+		"icon-size": 18,
+		"icon-theme": "Tela-circle-dracula",
+        "spacing": 0,
+		"tooltip-format": "{title}",
+		"on-click": "activate",
+		"on-click-middle": "close",
+		"app_ids-mapping": {
+			"firefoxdeveloperedition": "firefox-developer-edition"
+		}
+	},
+
+    "power-profiles-daemon": {
+      "format": "{icon}",
+      "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
+      "tooltip": true,
+      "format-icons": {
+        "default": "",
+        "performance": "",
+        "balanced": "",
+        "power-saver": ""
+      }
+    },
+    
+    // network
+    "network": {
+        // "interface": "wlp2*", // (Optional) To force the use of this interface
+        "format-wifi": "{icon}",
+        "format-ethernet": "󰌘",
+        "tooltip-format": "Network: <big><b>{essid}</b></big>\nSignal strength: <b>{signaldBm}dBm ({signalStrength}%)</b>\nFrequency: <b>{frequency}MHz</b>\nInterface: <b>{ifname}</b>\nIP: <b>{ipaddr}/{cidr}</b>\nGateway: <b>{gwaddr}</b>\nNetmask: <b>{netmask}</b>\n\n<b>Speeds:</b>  {bandwidthDownBytes} |  {bandwidthUpBytes}",
+        "format-linked": "󰈀 {ifname} (No IP)",
+        "format-disconnected": "󰖪 ",
+        "tooltip-format-disconnected": "Disconnected",
+        "interval": 1,
+        "max-length": 30,
+    	"format-icons": [
+    		"󰤯", "󰤟", "󰤢", "󰤥", "󰤨"
+    	],
+        "on-click": "kitty -e nmtui",
+        "on-click-right": "nm-connection-editor"
+    },
+    
+    // "tray": {
+    //     "icon-size": 18,
+    //     "spacing": 10
+    // },
+
+    "bluetooth": {
+        "format": " {status}",
+        "format-disabled": "󰂲 Off",
+        "format-connected": "󰂱 {num_connections}",
+        "tooltip-format": "{controller_alias}\t{controller_address}",
+        "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+        "on-click": "blueman-manager"
+    },
+
+    "idle_inhibitor": {
+        "format": "{icon}",
+        "start-activated": true,
+            "format-icons": {
+                "activated": "",
+                "deactivated": "󰛊"
+            },
+        "tooltip-format-activated":"Caffeine Mode: Active \nNothing will be happen.",
+        "tooltip-format-deactivated":"Caffeine Mode: Inactive\n\nIf there is no interaction with your\nsystem (mouse/keyboard), then \nScreen Lock: after 5 min \nScreen Off: after 10 min \nSleep: after 30 min"
+    },
+
+    // "hyprland/window": {
+    //     "format": "{}",
+    //     "separate-outputs": true,
+    //     "rewrite": {
+    //         "(.*)${USER}@${set_sysname}:(.*)": "$1  :$2",
+    //         "(.*) — Mozilla Firefox": "$1 󰈹",
+    //         "(.*)Mozilla Firefox": "$1 Firefox 󰈹",
+    //         "(.*) - Visual Studio Code": "$1 󰨞",
+    //         "(.*)Visual Studio Code": "$1 Code 󰨞",
+    //         "(.*) — Dolphin": "$1 󰉋",
+    //         "(.*)Spotify.*": "$1 Spotify 󰓇",
+    //         "(.*)Steam": "$1 Steam 󰓓",
+    //         "(.*) - Discord": "$1  ",
+    //         "(.*?)-\\s*YouTube(.*)": "$1󰗃", 
+    //         "(.*?\\s)YouTube(.*)": "$1YouTube 󰗃"
+    //     },
+    //     "max-length": 50
+    // },
+
+
+    // "hyprland/language": {
+    //     "interval": 1,
+    //     "format": " {}",
+    //     "format-uk": "Uk",
+    //     "format-en": "US"
+    // },
+
+    "hyprland/workspaces": {
+        "disable-scroll": true,
+        "all-outputs": true,
+        "on-click": "activate",
+        "on-scroll-up": "hyprctl dispatch workspace e-1",
+        "on-scroll-down": "hyprctl dispatch workspace e+1",
+        "format-icons": {
+            //  "default": ""
+          },
+        "persistent-workspaces": {
+            "1": [],
+            "2": [],
+            "3": []
+        }
+    },
+
+    // "custom/cpu-icon": {
+    //     "format": "",
+    //     "tooltip": false
+    // },
+
+    // "cpu": {
+    //     "interval": 10,
+    //     "format": "{usage}%"
+    // },
+
+    // "custom/disk-icon": {
+    //     "format": " ",
+    //     "tooltip": false
+    // },
+
+    // "disk": {
+    //     "interval": 30,
+    //     "format": "{free}",
+    //     "path": "/",
+    //     "tooltip": true,
+    //     "tooltip-format": "Storage - {used} used out of {total} on {path} ({percentage_used}%)"
+    // },
+
+    // "custom/memory-icon": {
+    //     "format": "󰾅 ",
+    //     "tooltip": false
+    // },
+
+    // "memory": {
+    //     "interval": 2,
+    //     "format": "{used}GB",
+    //     "max-length": 10,
+    //     "tooltip": true,
+    //     "tooltip-format": " {used:0.1f}GB/{total:0.1f}GB"
+    // },
+
+    "custom/notify_icon": {
+        "tooltip": false,
+        "format": "{icon}",
+        "format-icons": {
+            "notification": "<span foreground='red'><sup></sup></span>",
+            "none": "",
+            "dnd-notification": "<span foreground='red'><sup></sup></span>",
+            "dnd-none": "",
+            "inhibited-notification": "<span foreground='red'><sup></sup></span>",
+            "inhibited-none": "",
+            "dnd-inhibited-notification": "<span foreground='red'><sup></sup></span>",
+            "dnd-inhibited-none": ""
+        },
+        "return-type": "json",
+        "exec-if": "which swaync-client",
+        "exec": "swaync-client -swb",
+        "on-click": "sleep 0.1 && swaync-client -t -sw",
+        "on-click-right": "swaync-client -d -sw",
+        "escape": true
+    },
+
+    // "custom/notify": {
+    //     "tooltip": true,
+    //     "tooltip-format": "Left Click: Launch Notification Center\nRight Click: Do not Disturb",
+    //     "format": "{}",
+    //     // "format-icons": {
+    //     //     "notification": "<span foreground='red'><sup></sup></span>",
+    //     //     "none": "",
+    //     //     "dnd-notification": "<span foreground='red'><sup></sup></span>",
+    //     //     "dnd-none": "",
+    //     //     "inhibited-notification": "<span foreground='red'><sup></sup></span>",
+    //     //     "inhibited-none": "",
+    //     //     "dnd-inhibited-notification": "<span foreground='red'><sup></sup></span>",
+    //     //     "dnd-inhibited-none": ""
+    //     // },
+    //     "return-type": "json",
+    //     "exec-if": "which swaync-client",
+    //     "exec": "swaync-client -swb",
+    //     "on-click": "sleep 0.1 && swaync-client -t -sw",
+    //     "on-click-right": "swaync-client -d -sw",
+    //     "escape": true,
+    // },
+
+    // "backlight": {
+    //     "interval": 2,
+    //     "align": 0,
+    //     "rotate": 0,
+    //     "format": "{icon} {percent}%",
+    //     "format-icons": [
+    //         " ",
+    //         " ",
+    //         " ",
+    //         "󰃝 ",
+    //         "󰃞 ",
+    //         "󰃟 ",
+    //         "󰃠 "
+    //     ],
+    //     "tooltip-format": "backlight {percent}%",
+    //     "icon-size": 10,
+    //     "on-click": "",
+    //     "on-click-middle": "",
+    //     "on-click-right": "",
+    //     "on-update": "",
+    //     "on-scroll-up": "~/.config/hypr/scripts/brightness.sh up",
+    //     "on-scroll-down": "~/.config/hypr/scripts/brightness.sh down",
+    //     "smooth-scrolling-threshold": 1
+    // },
+
+    "clock": {
+        "format": " {:%R}",
+        "format-alt": "󰃭 {:%d·%m·%Y}",
+        "on-clock-right": "exec gnome-calendar",
+        "tooltip": true,
+        "tooltip-format": "<span>{calendar}</span>",
+        "calendar": {
+            "mode": "month",
+            "mode-mon-col": 3,
+            "on-scroll": 1,
+            "on-click-right": "mode",
+            "format": {
+                "months": "<span color='#ffead3'><b>{}</b></span>",
+                "weekdays": "<span color='#ffcc66'><b>{}</b></span>",
+                "today": "<span color='#ff6699'><b>{}</b></span>"
+            }
+        },
+        "actions": {
+            "on-click-right": "mode",
+            "on-click-forward": "tz_up",
+            "on-click-backward": "tz_down",
+            "on-scroll-up": "shift_down",
+            "on-scroll-down": "shift_up"
+        }
+    },
+
+    "battery": {
+	//"interval": 5,
+	"align": 0,
+	"rotate": 0,
+	"full-at": 100,
+	"design-capacity": false,
+	"states": {
+		"good": 95,
+		"warning": 20,
+		"critical": 5
+	},
+	"format": "{icon} {capacity}%",
+	"format-charging": " {capacity}%",
+	"format-plugged": "󱘖 {capacity}%",
+	"format-alt-click": "click",
+	"format-full": "{icon} Full",
+	"format-alt": "{icon} {time}",
+	"format-icons": [
+		"󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"
+	    ],
+	"format-time": "{H}h {M}min",
+	"tooltip": true,
+	"tooltip-format": "{timeTo} {power}w"
+    },
+
+    "pulseaudio#audio_icon": {
+        "format": "{icon}",
+        "format-muted": "",
+        "tooltip": false,
+        "on-click": "~/.config/hypr/scripts/volumecontrol.sh --toggle",
+        "on-click-right": "pavucontrol",
+        "on-scroll-down": "~/.config/hypr/scripts/volumecontrol.sh --inc 1",
+        "on-scroll-up": "~/.config/hypr/scripts/volumecontrol.sh --dec 1",
+        "scroll-step": 1,
+        "smooth-scrolling-threshold": 1,
+        "format-icons": {
+            "headphone": "",
+            "hands-free": "",
+            "headset": "",
+            "phone": "",
+            "default": [""]
+        }
+    },
+
+    "pulseaudio#audio_text": {
+        "format": "{volume}%",
+        "format-muted": "Off",
+        "on-click": "~/.config/hypr/scripts/volumecontrol.sh --toggle",
+        "on-click-right": "pavucontrol",
+        "on-scroll-down": "~/.config/hypr/scripts/volumecontrol.sh --inc 1",
+        "on-scroll-up": "~/.config/hypr/scripts/volumecontrol.sh --dec 1",
+        "scroll-step": 1,
+        "smooth-scrolling-threshold": 1
+    },
+
+    "pulseaudio#mic_icon": {
+        "format": "{format_source}",
+        "format-source": "",
+        "format-source-muted": "",
+        "on-click": "pamixer --default-source -t",
+        "on-click-right": "pavucontrol",
+        "on-scroll-down": "~/.config/hypr/scripts/volumecontrol.sh --mic-inc 1",
+        "on-scroll-up": "~/.config/hypr/scripts/volumecontrol.sh --mic-dec 1",
+        "scroll-step": 1,
+        "smooth-scrolling-threshold": 1
+    },
+
+    "pulseaudio#mic_text": {
+        "format": "{format_source}",
+        "format-source": "{volume}%",
+        "format-source-muted": "Off",
+        "on-click": "pamixer --default-source -t",
+        "on-click-right": "pavucontrol",
+        "on-scroll-down": "~/.config/hypr/scripts/volumecontrol.sh --mic-inc 1",
+        "on-scroll-up": "~/.config/hypr/scripts/volumecontrol.sh --mic-dec 1",
+        "scroll-step": 1,
+        "smooth-scrolling-threshold": 1
+    },
+
+    "mpris": {
+        "interval": 1,
+        "format": "{player_icon}  {status_icon}",
+        "format-paused": "{player_icon}  {status_icon}",
+        "tooltip": true,
+        "tooltip-format": "{dynamic}",
+        "on-click": "playerctl play-pause",
+        "on-click-middle": "playerctl previous",
+        "on-click-right": "playerctl next",
+        "scroll-step": 1,
+        "on-scroll-up": "~/.config/hypr/scripts/volumecontrol.sh --dec 1",
+        "on-scroll-down": "~/.config/hypr/scripts/volumecontrol.sh --inc 1",
+        "smooth-scrolling-threshold": 1,
+        "player-icons": {
+            "chromium": "",
+            "default": "",
+            "firefox": "",
+            "kdeconnect": "",
+            "mopidy": "",
+            "mpv": "󰐹",
+            "spotify": "",
+            "vlc": "󰕼"
+        },
+        "status-icons": {
+            "paused": " ",
+            "playing": "󰏤 ",
+            "stopped": ""
+        },
+        "max-length": 30
+    },
+    
+    // "temperature": {
+    //     "thermal-zone": 1,
+    //     "format": " {temperatureC}°C",
+    //     "critical-threshold": 70,
+    //     "format-critical": " {temperatureF}°F",
+    //     "on-click": "kitty --title btop sh -c 'btop'"
+    // },
+
+    "custom/updater_icon": {
+        "exec": "~/.config/hypr/scripts/systemupdate.sh --check-icon",
+        "return-type": "json",
+        "format": "{}",
+        "on-click": "~/.config/hypr/scripts/systemupdate.sh --update",
+        "interval": 86400,
+        "tooltip": true
+    },
+
+    "custom/updater": {
+        "exec": "~/.config/hypr/scripts/systemupdate.sh --check",
+        "return-type": "json",
+        "format": "{}",
+        "on-click": "~/.config/hypr/scripts/systemupdate.sh --update",
+        "interval": 86400,
+        "tooltip": true
+    },
+
+    "custom/cava": {
+        "exec": "~/.config/hypr/scripts/cava.sh",
+        "framerate": 60
+    },
+
+    "custom/clipboard_icon": {
+        "format": "󰅌",
+        "on-click": "~/.config/hypr/scripts/cliphist.sh c",
+        "on-click-right": "~/.config/hypr/scripts/cliphist.sh w",
+        "tooltip": "false",
+        "interval": 1
+    },
+
+    "custom/clipboard": {
+        "format": "{}",
+        "exec": "~/.config/hypr/scripts/cliphist.sh l",
+        "on-click": "~/.config/hypr/scripts/cliphist.sh c",
+        "on-click-right": "~/.config/hypr/scripts/cliphist.sh w",
+        "tooltip": "true",
+        "tooltip-format": "Item copied: {}",
+        "interval": 1
+    },
+
+    "custom/nightlight": {
+        "format": "󰖔 ",
+        "exec": "$HOME/.config/hypr/scripts/nightlight.sh",
+        "on-click": "$HOME/.config/hypr/scripts/nightlight.sh --night",
+        "on-click-right": "$HOME/.config/hypr/scripts/nightlight.sh --def",
+        "tooltip": true,
+        "tooltip-format": "Temperature: {}\n\nLeft  Click: Night Mode (3000K)\nRight Click: Default (6500K)",
+        "interval": 1
+    }
+}
